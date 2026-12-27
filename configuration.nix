@@ -1,8 +1,8 @@
-{ config, pkgs, lib, ... }: {
+{ config, pkgs, lib, user, ... }: {
   nixpkgs.hostPlatform = "aarch64-darwin";
 
   system.stateVersion = 7;
-  system.primaryUser = "junn";
+  system.primaryUser = user.username;
 
   nix.enable = true;
 
@@ -12,11 +12,16 @@
     "fetch-tree"
   ];
 
-  users.users.junn.home = "/Users/junn";
+  users.users.${user.username}.home = "/Users/${user.username}"; 
 
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    users.junn = import ./home.nix;
+    
+    extraSpecialArgs = {
+      inherit user;
+    };
+
+    users.${user.username} = import ./home.nix;
   };
 }

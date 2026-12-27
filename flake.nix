@@ -11,8 +11,16 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, nix-darwin, home-manager, ... }: {
+  outputs = { self, nixpkgs, nix-darwin, home-manager, ... }:
+  let
+    user = import ./user.nix;
+  in
+  {
     darwinConfigurations."main" = nix-darwin.lib.darwinSystem {
+      specialArgs = {
+        inherit user;
+      };
+
       modules = [
         ./configuration.nix
         home-manager.darwinModules.home-manager

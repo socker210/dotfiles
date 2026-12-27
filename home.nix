@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, user, ... }:
 
 {
   home.stateVersion = "26.11";
@@ -10,8 +10,8 @@
 
     settings = {
       user = {
-        name = "socker210";
-        email = "12390463+socker210@users.noreply.github.com";
+        name = user.git.name;
+        email = user.git.email; 
       };
 
       init.defaultBranch = "main";
