@@ -11,4 +11,12 @@
     "flakes"
     "fetch-tree"
   ];
+
+  users.users.junn.home = "/Users/junn";
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.junn = import ./home.nix;
+  };
 }
